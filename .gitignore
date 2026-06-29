@@ -1,0 +1,60 @@
+# ── Virtual environment ───────────────────────────────────────────────────────
+.venv/
+
+# ── Data files (too large for git — obtain separately) ───────────────────────
+data/data_76_00.csv
+data/raw/
+data/processed/*.csv
+data/processed/*.parquet
+data/*.pdf
+
+# ── Generated results (reproduced by running the notebook) ────────────────────
+results/
+results_extended/
+
+# ── Presentations & report drafts ─────────────────────────────────────────────
+*.pptx
+~$*.pptx
+*.docx
+~$*.docx
+*.pdf
+*.tex
+*.bib
+*.sty
+*.bst
+PRESENTATION_BEFORE_AFTER.txt
+THESIS_LATEX_EDITS.txt
+
+# ── Archives & duplicates ─────────────────────────────────────────────────────
+archive/
+Luisa/
+Luisa.zip
+ML_StockMarketData/
+asset-pricing-ml-explainability/
+asset_pricing_vorlage_final.zip
+vorlage_kurz/
+vorlage_kurz.zip
+paper/
+
+# ── Python cache ──────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+.Python
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Editors ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
