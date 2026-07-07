@@ -1,0 +1,39 @@
+# Virtual environment
+.venv/
+
+# Data files (too large for git)
+data/data_76_00.csv
+data/raw/
+data/processed/
+
+# Old extended results folder (superseded)
+results_extended/
+
+# MLflow legacy artifact store (DB is canonical)
+mlruns/
+
+# Python pickle files
+*.pkl
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Office temp files
+~$*
+.venv/
