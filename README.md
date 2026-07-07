@@ -17,8 +17,8 @@ Author: Luisa Faust | Supervisor: Sebastian Bell
 ```
 .
 ├── config.py                        # Central config: paths, features, hyperparameters
-├── run_training.py                  # One-shot training + evaluation script
 ├── requirements.txt
+├── mlflow.db                        # MLflow experiment tracking database (SQLite)
 │
 ├── src/
 │   ├── data/
@@ -30,19 +30,34 @@ Author: Luisa Faust | Supervisor: Sebastian Bell
 │   │   ├── tree_based.py            # Random Forest, XGBoost
 │   │   └── ebm.py                   # Explainable Boosting Machine (InterpretML)
 │   ├── evaluation/
-│   │   └── metrics.py               # OOS R², comparison tables
+│   │   └── metrics.py               # OOS-R², IC, IC-IR, Sharpe, Direction Accuracy
+│   ├── training/
+│   │   └── experiment.py            # MLflow setup + Optuna tuning (RF, XGB, EBM, LASSO)
 │   └── explainability/
 │       ├── shap_analysis.py         # SHAP values via TreeExplainer
 │       ├── pdp_analysis.py          # Partial Dependence Plots
 │       └── comparison.py            # Rank correlations, shape function comparison
 │
 ├── notebooks/
-│   └── main_analysis.ipynb          # Full analysis with all results and plots
+│   └── main_analysis.ipynb          # Executed notebook with all results and plots
+│
+├── models/                          # Trained model files (joblib, cached for fast re-runs)
+│   ├── ols.joblib
+│   ├── lasso.joblib
+│   ├── rf.joblib
+│   ├── xgb.joblib
+│   └── ebm.joblib
+│
+├── results/
+│   ├── figures/                     # All plots (PDF): SHAP, PDP, EBM shapes, comparison
+│   └── tables/                      # model_comparison.csv, consistency_report.csv
+│
+├── scripts/
+│   └── log_artifacts_to_mlflow.py  # Re-logs artifacts/metrics to MLflow after training
 │
 └── data/
-    ├── .gitkeep
     └── processed/
-        └── .gitkeep                 # Place preprocessed splits here (not tracked)
+        └── .gitkeep                 # Place train/val/test CSVs here (not tracked)
 ```
 
 ---
@@ -81,11 +96,13 @@ Fixed chronological holdout — no expanding window, no look-ahead bias.
 
 ## Running the Analysis
 
-**Notebook** (full analysis with explainability results):
+**Notebook** (full analysis with all results — models are pre-trained and cached):
 
 ```bash
 jupyter lab notebooks/main_analysis.ipynb
 ```
+
+The notebook loads trained models from `models/` (cached via joblib) so it completes in ~15 minutes without re-training. To re-train from scratch, delete the `models/` folder first.
 
 **Training script** (trains all models, saves tables and figures to `results/`):
 
@@ -93,7 +110,38 @@ jupyter lab notebooks/main_analysis.ipynb
 python run_training.py
 ```
 
-All output figures and tables are reproduced from scratch. Re-running EBM and RF training on the full dataset takes several hours.
+---
+
+## Experiment Tracking (MLflow)
+
+All model runs, hyperparameter trials and evaluation metrics are tracked in `mlflow.db` (included in this repository).
+
+**View the MLflow UI locally — no account needed:**
+
+```bash
+# 1. Install MLflow (if not already installed)
+pip install mlflow
+
+# 2. Start the UI
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+
+# 3. Open in browser
+#    http://localhost:5000
+```
+
+The UI shows:
+- All 5 models (OLS, LASSO, Random Forest, XGBoost, EBM) with test-set metrics
+- Hyperparameter search: 15 Optuna trials for RF and XGBoost, 6-config grid for EBM
+- Per-run artifacts: trained model files, all figures, comparison tables
+- Metrics logged: OOS-R², IC, IC-IR, Sharpe ratio, Direction Accuracy
+
+| Model | Test OOS-R² | IC | IC-IR | Sharpe | Dir. Acc. |
+|-------|------------|-----|-------|--------|-----------|
+| LASSO | +0.33% | 0.0495 | 2.50 | 2.97 | 49.94% |
+| OLS | +0.33% | 0.0495 | 2.51 | 2.96 | 49.95% |
+| EBM | +0.24% | 0.0622 | 4.17 | 1.72 | 51.17% |
+| Random Forest | +0.10% | 0.0257 | 1.89 | 0.85 | 48.05% |
+| XGBoost | −0.11% | 0.0238 | 1.68 | 0.04 | 47.52% |
 
 ---
 
