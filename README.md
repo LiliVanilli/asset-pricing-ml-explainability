@@ -2,7 +2,7 @@
 ### Consistency of Economic Interpretations Across Models
 
 Seminar paper — KIT (Karlsruhe Institute of Technology), 2026  
-Author: Luisa Faust | Supervisor: Sebastian Bell, Abdolreza Nazemi
+Author: Luisa Faust | Supervisors: Sebastian Bell, Abdolreza Nazemi
 
 ---
 
@@ -18,6 +18,8 @@ Author: Luisa Faust | Supervisor: Sebastian Bell, Abdolreza Nazemi
 .
 ├── config.py                        # Central config: paths, features, hyperparameters
 ├── requirements.txt
+├── run_training.py                  # One-shot training + evaluation script (all models)
+├── setup_env.sh                     # Convenience script for environment setup
 ├── mlflow.db                        # MLflow experiment tracking database (SQLite)
 │
 ├── src/
