@@ -2,7 +2,7 @@
 ### Consistency of Economic Interpretations Across Models
 
 Seminar paper — KIT (Karlsruhe Institute of Technology), 2026  
-Author: Luisa Faust | Supervisor: Sebastian Bell
+Author: Luisa Faust | Supervisor: Sebastian Bell, Abdolreza Nazemi
 
 ---
 
